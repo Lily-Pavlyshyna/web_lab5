@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Анімована сторінка</title>
+    <style>
+      /* Стилізація контейнера */
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 40px;
+      }
+
+      #box {
+        width: 100px;
+        height: 100px;
+        background-color: coral;
+        position: relative;
+        transition: background-color 0.3s;
+      }
+
+      button {
+        margin: 10px;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Анімація на JavaScript</h2>
+
+    <!-- Елемент, який будемо анімувати -->
+    <div id="box"></div>
+
+    <!-- Кнопки керування анімацією -->
+    <button onclick="startMove()">Рухати</button>
+    <button onclick="stopMove()">Зупинити</button>
+    <button onclick="changeColor()">Змінити колір</button>
+
+    <script>
+      // Отримуємо елемент для анімації
+      const box = document.getElementById("box");
+
+      let position = 0; // Позиція елемента
+      let intervalId = null; // ID інтервалу руху
+
+      // Функція запуску анімації
+      function startMove() {
+        if (intervalId !== null) return; // Щоб не запускати кілька разів
+
+        intervalId = setInterval(() => {
+          position += 2;
+          box.style.left = position + "px";
+
+          if (position >= 300) position = 0; // Коло
+        }, 20);
+      }
+
+      // Функція зупинки анімації
+      function stopMove() {
+        clearInterval(intervalId);
+        intervalId = null;
+      }
+
+      // Функція зміни кольору
+      function changeColor() {
+        const randomColor =
+          "#" + Math.floor(Math.random() * 16777215).toString(16);
+        box.style.backgroundColor = randomColor;
+      }
+    </script>
+
+    <!-- ПОЯСНЕННЯ КОДУ -->
+    <!--
+<!DOCTYPE html> — вказує, що документ HTML5
+
+
+<style> — містить CSS стилі.
+#box — стилі для блока, який рухається.
+position: relative — дозволяє змінювати його положення за допомогою left.
+
+
+<button onclick="startMove()"> — атрибут onclick запускає JS-функцію при натисканні.
+
+
+const box = document.getElementById("box");
+• const — створює змінну, яку не можна перевизначити.
+• document.getElementById — отримує елемент за його id.
+
+
+let position = 0; — змінна, яку можна змінювати.
+let intervalId = null; — зберігає ідентифікатор інтервалу.
+
+
+function startMove() { ... } — оголошення функції.
+
+
+setInterval(() => { ... }, 20);
+• setInterval — виконує код кожні 20 мс
+• () => { } — стрілочна функція
+• position += 2 — збільшуємо позицію
+• box.style.left — змінюємо CSS через JavaScript
+
+
+clearInterval(intervalId); — зупиняє інтервал.
+
+
+function changeColor() {
+Math.random() — генерує випадкове число
+Math.floor — округлює вниз
+toString(16) — перетворює число в шістнадцятковий формат (hex)
+}
+-->
+  </body>
+</html>
